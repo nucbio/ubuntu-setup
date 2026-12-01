@@ -1,8 +1,10 @@
 #!/bin/bash
 
 # Select repos from GitHub and GitLab to clone
+# Usage: setup_gits [target_dir]   (default: current directory)
 setup_gits() {
-    local GITS_DIR="$HOME/gits"
+    local GITS_DIR
+    GITS_DIR="$(realpath -m "${1:-$PWD}")"
     
     #----------------------------
     # Get repositories
@@ -40,8 +42,7 @@ setup_gits() {
     # -----------------------------
     # Prepare destination directory
     # -----------------------------
-    mkdir -p "$GITS_DIR"
-    cd "$GITS_DIR" || exit 1
+    mkdir -p "$GITS_DIR" || return 1
 
     # -----------------------------
     # Clone selected repositories
@@ -58,7 +59,7 @@ setup_gits() {
             continue
         fi
 
-        if git clone "$REPO"; then
+        if git clone "$REPO" "$REPO_PATH"; then
             echo "Cloned $REPO_NAME"
         else
             echo "Failed to clone $REPO"
