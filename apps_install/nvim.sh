@@ -2,6 +2,9 @@
 
 sudo snap install nvim  --classic
 
+# tree-sitter CLI: needed by nvim-treesitter to build parsers
+sudo apt install -y tree-sitter-cli
+
 # Nvim configuration
 #Install from github
 if [ -d "$HOME/.config/nvim/.git" ]; then
